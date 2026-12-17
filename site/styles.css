@@ -1017,3 +1017,9 @@ html.custom-cursor input, html.custom-cursor textarea, html.custom-cursor [role=
 /* Достижения-ссылки */
 .stat.stat-link { border-radius: 14px; padding: 8px 14px; transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease; }
 .stat.stat-link:hover { background: rgba(255, 255, 255, 0.07); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); }
+
+/* Мой стек — 2 строки в узком десктопном диапазоне (стек в пол-ширины) */
+@media (min-width: 900px) and (max-width: 980px) {
+    .card-stack .tag { font-size: 0.74rem; padding: 5px 8px; }
+    .card-stack .skill-tags { gap: 4px; }
+}
