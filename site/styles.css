@@ -43,57 +43,101 @@ body {
 @keyframes float { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(30px, 50px); } }
 .noise { position: fixed; inset: 0; z-index: -1; opacity: 0.05; pointer-events: none; background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); }
 
-/* --- DOCK MENU --- */
+/* --- DOCK MENU (macOS-style) --- */
 .dock-menu {
-    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 1000;
-    background: rgba(15, 15, 15, 0.35);
-    backdrop-filter: blur(50px) saturate(200%) brightness(1.05);
-    -webkit-backdrop-filter: blur(50px) saturate(200%) brightness(1.05);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%;
+    transform: translateX(-50%); z-index: 1000;
+    display: flex; align-items: flex-end; justify-content: center; gap: 6px;
+    padding: 8px 12px 12px;
+    border-radius: 26px;
+    background: rgba(36, 36, 42, 0.42);
+    backdrop-filter: blur(34px) saturate(190%) brightness(1.08);
+    -webkit-backdrop-filter: blur(34px) saturate(190%) brightness(1.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     box-shadow:
-            0 10px 40px rgba(0, 0, 0, 0.4),
-            0 1px 0 rgba(255, 255, 255, 0.1) inset;
-    border-radius: 24px; height: 70px; padding: 0 15px 10px;
-    display: flex; align-items: flex-end; justify-content: center; gap: 12px;
+            0 24px 60px rgba(0, 0, 0, 0.55),
+            0 2px 0 rgba(255, 255, 255, 0.14) inset,
+            0 -1px 0 rgba(0, 0, 0, 0.45) inset;
     transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-    margin-bottom: env(safe-area-inset-bottom);
 }
 .dock-menu.dock-hidden { transform: translate(-50%, 200%); }
 
 .dock-item {
+    --scale: 1;
     position: relative; display: flex; justify-content: center; align-items: center;
-    text-decoration: none; border-radius: 12px;
-    background: rgba(30, 30, 30, 0.5);
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
-    width: calc(45px * var(--scale, 1)); height: calc(45px * var(--scale, 1));
-    font-size: calc(22px * var(--scale, 1)); line-height: 1; margin-bottom: 0;
-    transition: width 0.1s ease-out, height 0.1s ease-out, font-size 0.1s ease-out, background 0.2s, border-color 0.2s;
-    transform-origin: bottom center; cursor: pointer; flex-shrink: 0;
+    text-decoration: none; border-radius: 15px; flex-shrink: 0;
+    width: calc(50px * var(--scale));
+    height: calc(50px * var(--scale));
+    transform-origin: bottom center;
+    transform: translateY(calc((var(--scale) - 1) * -7px));
+    transition: width 0.14s cubic-bezier(0.22, 1, 0.36, 1), height 0.14s cubic-bezier(0.22, 1, 0.36, 1), transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: width, height, transform;
+    outline: none;
 }
-.dock-item:hover { background: rgba(50, 50, 50, 0.6); border-color: rgba(255, 255, 255, 0.25); }
+.dock-item .dock-icon {
+    width: 100%; height: 100%; border-radius: inherit;
+    display: flex; justify-content: center; align-items: center;
+    font-size: calc(26px * var(--scale)); line-height: 1;
+    background: linear-gradient(155deg, var(--ic1, #3a3a44), var(--ic2, #15151b) 88%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.24) inset;
+    transition: filter 0.2s ease, box-shadow 0.2s ease;
+}
+.dock-item .dock-icon img { width: 62%; height: 62%; object-fit: contain; display: block; pointer-events: none; }
+.dock-item:hover .dock-icon { filter: brightness(1.12); }
+
+/* Цвета «иконок» */
+.dock-home     .dock-icon { --ic1: #4f8dff; --ic2: #16367f; }
+.dock-projects .dock-icon { --ic1: #ff7a45; --ic2: #7a2608; }
+.dock-articles .dock-icon { --ic1: #ffd166; --ic2: #8a5a00; }
+.dock-podcasts .dock-icon { --ic1: #c86bff; --ic2: #451b70; }
+.dock-contacts .dock-icon { --ic1: #3ddc97; --ic2: #0d5a3c; }
+.dock-github   .dock-icon { --ic1: #565c69; --ic2: #11141a; }
+.dock-tg       .dock-icon { --ic1: #38bdf8; --ic2: #075985; }
+
+/* Tooltip-подпись как в macOS */
+.dock-label {
+    position: absolute; bottom: calc(100% + 14px); left: 50%;
+    transform: translate(-50%, 6px);
+    padding: 5px 10px; border-radius: 9px;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap;
+    color: #fff; pointer-events: none;
+    background: rgba(30, 30, 36, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    opacity: 0; transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.dock-item:hover .dock-label,
+.dock-item:focus-visible .dock-label { opacity: 1; transform: translate(-50%, 0); }
 
 /* Точка активной страницы (как в macOS) */
 .dock-item::after {
     content: '';
-    position: absolute;
-    bottom: -6px;
-    left: 50%;
-    transform: translateX(-50%) scale(0);
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.85);
-    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: absolute; bottom: -7px; left: 50%;
+    transform: translateX(-50%) scale(0); opacity: 0;
+    width: 4px; height: 4px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s;
 }
-.dock-item.active::after {
-    transform: translateX(-50%) scale(1);
+.dock-item.active::after { transform: translateX(-50%) scale(1); opacity: 1; }
+
+/* Разделитель перед внешними ссылками */
+.dock-sep { align-self: center; width: 1px; height: 30px; margin: 0 4px; background: rgba(255, 255, 255, 0.18); flex-shrink: 0; }
+
+/* Bounce при клике */
+.dock-item.bouncing .dock-icon { animation: dockBounce 0.5s cubic-bezier(0.3, 0.7, 0.4, 1); }
+@keyframes dockBounce {
+    0%, 100% { transform: translateY(0); }
+    35% { transform: translateY(-16%); }
+    60% { transform: translateY(-5%); }
 }
 
-/* Картинка в доке (меню) - уменьшена до 65% */
-.dock-item img {
-    width: 65%; height: 65%; object-fit: cover; border-radius: 50%; pointer-events: none;
+/* --- FOCUS-VISIBLE --- */
+:where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--highlight-red);
+    outline-offset: 3px;
+    border-radius: 8px;
 }
 
 /* --- LAYOUT GLOBAL --- */
@@ -106,7 +150,9 @@ body {
     grid-template-areas:
         "hero hero"
         "tg vk"
-        "sprut podcast"
+        "sprut github"
+        "marquee marquee"
+        "stats stats"
         "stack stack"
         "projects projects"
         "about about"
@@ -117,7 +163,7 @@ body {
 /* Grid Header (Inner Pages) */
 .header-grid {
     display: grid; gap: 16px; grid-template-columns: 1fr 1fr; margin-bottom: 24px;
-    grid-template-areas: "hero hero" "tg vk" "sprut home";
+    grid-template-areas: "hero hero" "tg vk" "sprut github";
 }
 
 /* --- CARDS BASE --- */
@@ -482,21 +528,23 @@ audio:focus { outline: none; }
 @media (min-width: 900px) {
     .grid {
         grid-template-columns: repeat(4, 1fr);
-        grid-template-areas: "hero hero tg vk" "hero hero sprut podcast" "stack stack projects projects" "about about contact contact" "donate donate donate donate";
-        grid-template-rows: 150px 150px 190px 280px 100px;
+        grid-template-areas: "hero hero tg vk" "hero hero sprut github" "marquee marquee marquee marquee" "stats stats stats stats" "stack stack projects projects" "about about contact contact" "donate donate donate donate";
+        grid-template-rows: 150px 150px auto 150px 190px 280px 100px;
     }
     .header-grid {
         grid-template-columns: repeat(4, 1fr);
         grid-template-rows: 150px 150px;
-        grid-template-areas: "hero hero tg vk" "hero hero sprut home";
+        grid-template-areas: "hero hero tg vk" "hero hero sprut github";
     }
 }
 
 @media (max-width: 768px) {
     .article-item.podcast-layout { flex-direction: column; align-items: flex-start; gap: 15px; }
     .pod-player-container { width: 100%; margin-top: 5px; }
-    .dock-menu { height: auto; padding: 10px; }
-    .dock-item { width: 50px; height: 50px; font-size: 26px; }
+    .dock-menu { padding: 7px 9px 11px; gap: 2px; border-radius: 22px; }
+    .dock-item { width: 43px; height: 43px; }
+    .dock-item .dock-icon { font-size: 22px; }
+    .dock-label { display: none; }
 }
 
 @media (max-width: 600px) {
@@ -579,3 +627,368 @@ audio:focus { outline: none; }
     opacity: 1;
 }
 
+
+/* ============================================================
+   LANDING UPGRADE — preloader / cursor / reveal / stats / marquee
+   + GitHub card, shields portfolio, integration cards
+   ============================================================ */
+
+/* --- SELECTION --- */
+::selection { background: rgba(255, 45, 45, 0.35); color: #fff; }
+
+/* --- GITHUB CARD --- */
+.card-github { grid-area: github; min-height: 140px; align-items: flex-start; }
+.dock-item img.icon-sq { border-radius: 0; object-fit: contain; }
+
+/* --- PRELOADER --- */
+.preloader {
+    position: fixed; inset: 0; z-index: 100000;
+    background: radial-gradient(circle at 50% 38%, #0b0b0b, #050505 72%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px;
+    transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.7s;
+}
+.preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.preloader-mark {
+    font-family: 'Saira Stencil One', cursive;
+    font-size: 4.6rem; line-height: 1; letter-spacing: 3px;
+    color: var(--highlight-red);
+    text-shadow: 0 0 30px rgba(255, 45, 45, 0.55), 0 0 60px rgba(255, 45, 45, 0.25);
+    animation: prePulse 1.25s ease-in-out infinite;
+}
+.preloader-mark span { color: inherit; font-size: inherit; text-shadow: inherit; }
+.preloader-bar { width: 190px; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.preloader-bar i {
+    display: block; height: 100%; width: 0;
+    background: linear-gradient(90deg, var(--highlight-red), #ff6b6b);
+    box-shadow: 0 0 12px var(--highlight-red);
+    animation: preLoad 1.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.preloader-tag { font-size: 0.68rem; letter-spacing: 0.5em; text-transform: uppercase; color: var(--text-muted); opacity: 0.7; }
+@keyframes prePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@keyframes preLoad { 0% { width: 0; } 55% { width: 62%; } 100% { width: 100%; } }
+
+/* --- CUSTOM CURSOR --- */
+html.custom-cursor, html.custom-cursor a, html.custom-cursor button,
+html.custom-cursor input, html.custom-cursor textarea, html.custom-cursor [role="button"] { cursor: none; }
+.cursor-dot, .cursor-ring {
+    position: fixed; top: 0; left: 0; z-index: 99999; pointer-events: none;
+    border-radius: 50%; will-change: transform;
+}
+.cursor-dot {
+    width: 7px; height: 7px; background: var(--highlight-red);
+    box-shadow: 0 0 10px var(--highlight-red), 0 0 26px rgba(255, 45, 45, 0.55);
+}
+.cursor-ring {
+    width: 34px; height: 34px;
+    border: 1.5px solid rgba(255, 45, 45, 0.55);
+    transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.cursor-ring.is-active { width: 54px; height: 54px; border-color: var(--highlight-red); background: rgba(255, 45, 45, 0.08); }
+@media (hover: none), (pointer: coarse) {
+    .cursor-dot, .cursor-ring { display: none !important; }
+}
+
+/* --- SCROLL PROGRESS --- */
+.scroll-progress {
+    position: fixed; top: 0; left: 0; z-index: 90000;
+    height: 2px; width: 0;
+    background: linear-gradient(90deg, var(--highlight-red), #ff6b6b);
+    box-shadow: 0 0 14px rgba(255, 45, 45, 0.6);
+}
+
+
+/* --- MARQUEE --- */
+.marquee {
+    grid-area: marquee;
+    width: 100%; overflow: hidden; position: relative;
+    padding: 13px 0;
+    border-block: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.02);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-track { display: flex; align-items: center; width: max-content; animation: marquee 30s linear infinite; }
+.marquee-track > span {
+    font-size: 0.82rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5); font-weight: 600; white-space: nowrap;
+}
+.marquee-track > .m-sep { color: var(--highlight-red); opacity: 0.55; padding: 0 20px; font-size: 0.8rem; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* --- STATS --- */
+.card-stats {
+    grid-area: stats;
+    flex-direction: row; align-items: center; justify-content: space-around;
+    flex-wrap: wrap; gap: 24px 16px; padding: 30px 24px;
+    background: radial-gradient(circle at 50% 0%, rgba(255, 45, 45, 0.07), transparent 60%), var(--glass-bg);
+}
+.stat { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 110px; }
+.stat-value { display: flex; align-items: baseline; font-family: 'Saira Stencil One', cursive; font-size: 2.5rem; line-height: 1; color: #fff; }
+.stat-num { font-size: inherit; color: #fff; font-variant-numeric: tabular-nums; }
+.stat-suffix { font-size: 1.7rem; color: var(--highlight-red); margin-left: 1px; }
+.stat-label { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
+
+/* --- TITLE GLOW --- */
+.site-title { animation: titleGlow 3.4s ease-in-out infinite; }
+.card-hero:hover .site-title { animation-play-state: paused; }
+@keyframes titleGlow {
+    0%, 100% { text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 45, 45, 0.3), 0 0 50px rgba(255, 45, 45, 0.1), 0 -1px 1px rgba(255, 255, 255, 0.1); }
+    50% { text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 45, 45, 0.5), 0 0 80px rgba(255, 45, 45, 0.2), 0 -1px 1px rgba(255, 255, 255, 0.15); }
+}
+
+/* --- SHIELDS PORTFOLIO --- */
+.shields-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; }
+.shield-card {
+    display: flex; flex-direction: column;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 16px;
+    overflow: hidden; position: relative;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.shield-card:hover { transform: translateY(-4px); border-color: rgba(255, 45, 45, 0.4); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), 0 0 24px rgba(255, 45, 45, 0.08); }
+.shield-thumb {
+    position: relative; height: 150px;
+    background: radial-gradient(circle at 50% 55%, rgba(255, 45, 45, 0.16), transparent 62%), linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.35));
+    display: flex; align-items: center; justify-content: center;
+}
+.shield-thumb::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 20px 20px;
+    -webkit-mask-image: linear-gradient(#000, transparent);
+    mask-image: linear-gradient(#000, transparent);
+}
+.shield-emoji { font-size: 3.4rem; position: relative; z-index: 1; filter: drop-shadow(0 0 16px rgba(255, 45, 45, 0.4)); }
+.shield-soon {
+    position: absolute; top: 10px; right: 10px; z-index: 2;
+    font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700;
+    padding: 4px 9px; border-radius: 20px;
+    background: rgba(255, 45, 45, 0.16); color: var(--highlight-red);
+    border: 1px solid rgba(255, 45, 45, 0.3);
+}
+.shield-info { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; }
+.shield-info h3 { margin: 0; font-size: 1.05rem; }
+.shield-info p { font-size: 0.82rem; color: rgba(255, 255, 255, 0.6); line-height: 1.5; }
+.shield-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.shield-tags span { font-size: 0.7rem; padding: 3px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); color: #ccc; }
+@media (max-width: 900px) { .shields-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .shields-grid { grid-template-columns: 1fr; } }
+
+/* --- PROJECT META (integrations) --- */
+.project-meta { display: flex; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+.lang-badge {
+    font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 2px 7px; border-radius: 6px;
+    background: rgba(255, 45, 45, 0.14); color: var(--highlight-red);
+    border: 1px solid rgba(255, 45, 45, 0.28);
+}
+.project-stars { font-size: 0.72rem; color: #f5c518; font-weight: 600; }
+
+/* --- GITHUB PROFILE CARD --- */
+.github-profile {
+    display: flex; flex-direction: row; align-items: center; gap: 16px;
+    padding: 18px 22px; text-decoration: none; position: relative;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.3));
+    border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.github-profile:hover { transform: translateY(-3px); border-color: rgba(255, 45, 45, 0.4); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35), 0 0 22px rgba(255, 45, 45, 0.08); }
+.github-profile img { width: 40px; height: 40px; object-fit: contain; flex-shrink: 0; }
+.github-profile .gp-text { display: flex; flex-direction: column; gap: 3px; flex-grow: 1; }
+.github-profile .gp-text h3 { margin: 0; font-size: 1.05rem; }
+.github-profile .gp-text span { font-size: 0.78rem; color: var(--text-muted); }
+.github-profile .arrow-icon { position: static; opacity: 0.5; }
+
+/* --- MOBILE SINGLE COLUMN --- */
+@media (max-width: 600px) {
+    .grid {
+        grid-template-columns: 1fr;
+        grid-template-areas: "hero" "tg" "vk" "sprut" "github" "marquee" "stats" "stack" "projects" "about" "contact" "donate";
+    }
+    .header-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas: "hero" "tg" "vk" "sprut" "github";
+    }
+    .stat-value { font-size: 2rem; }
+    .stat-suffix { font-size: 1.4rem; }
+    .preloader-mark { font-size: 3.4rem; }
+}
+
+/* --- REDUCED MOTION --- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; scale: 1; }
+}
+
+/* ============================================================
+   PROJECTS PAGE REDESIGN — секции вместо одной большой панели
+   ============================================================ */
+.page-head { padding: 26px 28px 28px; margin: 0 0 16px; justify-content: flex-start; }
+.page-head-row { display: flex; align-items: center; gap: 18px; }
+.page-head-title { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.page-back {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 46px; height: 46px; border-radius: 13px; flex-shrink: 0;
+    font-size: 1.3rem; line-height: 1; color: #fff; text-decoration: none;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.page-back:hover {
+    background: rgba(255, 45, 45, 0.16);
+    border-color: rgba(255, 45, 45, 0.45);
+    color: var(--highlight-red);
+    transform: translateX(-3px);
+}
+.page-kicker {
+    display: block; margin: 0;
+    font-size: 0.66rem; font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--highlight-red);
+}
+.page-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.05; margin: 0;
+    color: #fff; letter-spacing: -0.01em;
+}
+.page-lead { max-width: 560px; margin: 18px 0 0; font-size: 0.95rem; line-height: 1.65; color: rgba(255, 255, 255, 0.62); }
+.page-head .page-lead { margin: 18px 0 0; max-width: none; }
+.page-meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.page-meta span {
+    font-size: 0.76rem; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.04);
+    color: var(--text-muted);
+}
+.page-meta b { color: #fff; }
+
+.showcase {
+    margin: 0 0 16px;
+    padding: 26px 28px 28px;
+    justify-content: flex-start;
+}
+.showcase-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+.showcase-num {
+    font-family: 'Saira Stencil One', cursive; font-size: 1.05rem; line-height: 1.5;
+    color: var(--highlight-red); letter-spacing: 0.04em;
+}
+.showcase-title { margin: 0 0 5px; font-size: 1.3rem; color: #fff; }
+.showcase-sub { margin: 0; max-width: 540px; font-size: 0.82rem; line-height: 1.5; color: var(--text-muted); }
+.showcase .projects-grid { margin-bottom: 0; }
+.showcase .shields-grid { margin-bottom: 0; }
+
+/* CTA-блок в конце страницы проектов */
+.cta-band {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    padding: 26px 28px; border-radius: 20px;
+    border: 1px solid rgba(255, 45, 45, 0.25);
+    background: radial-gradient(circle at 0% 0%, rgba(255, 45, 45, 0.14), transparent 55%), rgba(255, 255, 255, 0.03);
+}
+.cta-title { font-size: 1.25rem; margin: 0 0 6px; }
+.cta-sub { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
+.cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.cta-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 18px; border-radius: 12px; background: var(--highlight-red); color: #fff;
+    font-weight: 600; font-size: 0.85rem; text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(255, 45, 45, 0.25); }
+.cta-btn-ghost { background: rgba(255, 255, 255, 0.05); color: #fff; }
+.cta-btn-ghost:hover { background: rgba(255, 255, 255, 0.1); box-shadow: none; }
+
+/* --- SHOWCASE AS GLASS CARDS (проекты) --- */
+.showcase-cta { padding: 0; margin-bottom: 16px; overflow: hidden; }
+.showcase-cta .cta-band { border: none; border-radius: inherit; background: radial-gradient(circle at 0% 0%, rgba(255, 45, 45, 0.14), transparent 55%); }
+
+/* --- STATS: длинная подпись --- */
+.card-stats .stat-label { max-width: 190px; text-align: center; line-height: 1.4; }
+
+/* --- PODCASTS: тематические подложки + пагинация --- */
+.podcast-page { display: flex; flex-direction: column; gap: 16px; }
+.podcast-page[hidden] { display: none; }
+.podcast-panel { padding: 26px 26px 22px; gap: 16px; justify-content: flex-start; }
+.podcast-panel .panel-list { width: 100%; }
+.showcase-count { margin-left: auto; align-self: center; white-space: nowrap; font-size: 0.68rem; color: var(--text-muted); border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); border-radius: 999px; padding: 4px 10px; }
+.podcast-pager { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 14px; margin: 18px 0 0; padding: 12px 18px; border-radius: 18px; }
+.pager-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.05); color: #fff; font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+.pager-btn:hover:not(:disabled) { background: rgba(255, 45, 45, 0.14); border-color: rgba(255, 45, 45, 0.35); transform: translateY(-1px); }
+.pager-btn:disabled { opacity: 0.3; cursor: default; }
+.pager-status { font-size: 0.78rem; color: var(--text-muted); }
+@media (max-width: 600px) {
+    .page-head { padding-bottom: 22px; }
+    .showcase { padding: 20px 18px 22px; }
+    .podcast-panel { padding: 20px 16px 18px; }
+    .pager-btn { padding: 9px 12px; font-size: 0.78rem; }
+}
+
+
+/* ============================================================
+   UNIFIED INNER PAGES + PODCAST CARDS (round 3)
+   ============================================================ */
+
+/* Описание страницы — в собственной подложке */
+.page-lead-card { padding: 18px 22px; margin: 0 0 24px; border-radius: 18px; }
+.page-lead-card .page-lead { margin: 0; max-width: none; }
+
+/* Подкасты: каждый выпуск — отдельная карточка-подложка */
+.podcast-grid { display: flex; flex-direction: column; gap: 16px; }
+.article-item.podcast-card {
+    padding: 24px;
+    border-radius: var(--radius);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(40px) saturate(180%) brightness(1.1);
+    -webkit-backdrop-filter: blur(40px) saturate(180%) brightness(1.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 -1px 0 rgba(0, 0, 0, 0.2) inset;
+}
+.article-item.podcast-card:hover {
+    background: var(--glass-bg-hover);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px rgba(255, 45, 45, 0.08), 0 0 20px rgba(255, 45, 45, 0.04) inset, 0 1px 0 rgba(255, 255, 255, 0.15) inset;
+}
+
+
+/* ============================================================
+   TELEGRAM / MAX CHANNELS (round 4)
+   ============================================================ */
+.card-channels { grid-area: channels; padding: 26px 28px; justify-content: flex-start; gap: 16px; }
+.channels-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.channels-title { margin: 0; font-size: 1.25rem; }
+.channels-sub { margin: 4px 0 0; font-size: 0.82rem; color: var(--text-muted); }
+.channels-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.channel-item { position: relative; display: flex; align-items: flex-start; gap: 12px; padding: 16px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.03); text-decoration: none; transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease; }
+.channel-item:hover { transform: translateY(-3px); border-color: rgba(255, 45, 45, 0.35); background: rgba(255, 255, 255, 0.06); }
+.channel-icon { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0; font-size: 20px; background: linear-gradient(150deg, #2aabee, #1c7ed6); border: 1px solid rgba(255, 255, 255, 0.16); overflow: hidden; }
+.channel-icon img { width: 100%; height: 100%; object-fit: cover; }
+.channel-icon-3d { background: linear-gradient(150deg, #a855f7, #5b21b6); }
+.channel-icon-vk { background: linear-gradient(150deg, #4f8dff, #1d4ed8); }
+.channel-icon-fun { background: linear-gradient(150deg, #ff7a45, #7a2608); }
+.channel-icon-white { background: #fff; }
+.channel-icon-max { background: #fff; }
+.channel-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding-right: 18px; }
+.channel-name { font-size: 0.92rem; font-weight: 700; color: #fff; line-height: 1.25; }
+.channel-desc { font-size: 0.75rem; line-height: 1.45; color: var(--text-muted); }
+.channel-arrow { position: absolute; top: 14px; right: 14px; opacity: 0.35; font-size: 0.95rem; color: rgba(255, 255, 255, 0.7); transition: transform 0.25s ease, opacity 0.25s ease, color 0.25s ease; }
+.channel-item:hover .channel-arrow { opacity: 1; color: var(--highlight-red); transform: translateX(4px); }
+@media (max-width: 900px) { .channels-grid { grid-template-columns: 1fr; } }
+
+
+/* --- Единый плавный наклон для всех подложек (кроме reveal, чтобы не ломать анимацию появления) --- */
+.liquid-tilt:not(.reveal), .card:not(.reveal), .card-project:not(.reveal), .article-item:not(.reveal), .shield-card:not(.reveal), .github-profile:not(.reveal), .panel-row:not(.reveal), .panel-call-area:not(.reveal), .marquee:not(.reveal), .channel-item:not(.reveal) {
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+/* --- SCROLL REVEAL --- */
+.reveal {
+    opacity: 0;
+    scale: 0.96;
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), scale 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible { opacity: 1; scale: 1; }

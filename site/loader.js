@@ -23,6 +23,12 @@ document.addEventListener("DOMContentLoaded", function() {
                         markActiveDockItem();
                     }
 
+                    // 2.5 Если это ФУТЕР -> обновляем год
+                    if (id === 'footer-container') {
+                        const yearEl = document.getElementById('year');
+                        if (yearEl) yearEl.textContent = new Date().getFullYear();
+                    }
+
                     // 3. Перезапускаем эффекты (наклон карточек и копирование)
                     if (window.reinitInteractions) window.reinitInteractions();
                     if (window.initLiquidTilt) window.initLiquidTilt();
@@ -71,48 +77,84 @@ function markActiveDockItem() {
 
         if (isHome || isMatch) {
             item.classList.add('active');
+            item.setAttribute('aria-current', 'page');
         }
     });
 }
 
-// --- АНИМАЦИЯ ДОКА (Меню) ---
+// --- АНИМАЦИЯ ДОКА (magnification как в macOS) ---
 function initDockAnimation() {
     const dock = document.querySelector('.dock-menu');
-    if (dock) {
-        const items = document.querySelectorAll('.dock-item');
-        const maxScale = 1.8; const range = 150;
+    if (!dock) return;
 
-        const updateDock = (mouseX) => {
-            items.forEach(item => {
-                const rect = item.getBoundingClientRect();
-                const centerX = rect.left + rect.width / 2;
-                const distance = Math.abs(mouseX - centerX);
+    const items = Array.from(dock.querySelectorAll('.dock-item'));
+    const maxScale = 1.7;
+    const range = 110;
+    const canHover = () => window.innerWidth > 768 && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    let centers = null;
+    let raf = 0;
+
+    const reset = () => {
+        cancelAnimationFrame(raf);
+        items.forEach(item => item.style.setProperty('--scale', '1'));
+    };
+
+    const measure = () => {
+        centers = items.map(item => {
+            const r = item.getBoundingClientRect();
+            return r.left + r.width / 2;
+        });
+    };
+
+    dock.addEventListener('mouseenter', () => {
+        if (!canHover()) return;
+        reset();
+        measure();
+    });
+
+    dock.addEventListener('mousemove', (e) => {
+        if (!canHover()) return;
+        if (!centers) measure();
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+            items.forEach((item, i) => {
+                const distance = Math.abs(e.clientX - centers[i]);
                 let scale = 1;
                 if (distance < range) {
-                    const x = distance / range;
-                    const val = 1 - Math.pow(x, 2);
-                    scale = 1 + (maxScale - 1) * val;
+                    const t = 1 - distance / range;
+                    const smooth = t * t * (3 - 2 * t);
+                    scale = 1 + (maxScale - 1) * smooth;
                 }
-                item.style.setProperty('--scale', scale);
+                item.style.setProperty('--scale', scale.toFixed(3));
             });
-        };
-        const resetDock = () => { items.forEach(item => item.style.setProperty('--scale', 1)); };
-
-        dock.addEventListener('mousemove', (e) => { if (window.innerWidth > 768) requestAnimationFrame(() => updateDock(e.clientX)); });
-        dock.addEventListener('mouseleave', resetDock);
-
-        let lastScrollTop = 0;
-        window.addEventListener('scroll', () => {
-            if (window.innerWidth <= 768) {
-                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-                if (scrollTop < 0) return;
-                if (scrollTop > lastScrollTop && scrollTop > 50) dock.classList.add('dock-hidden');
-                else dock.classList.remove('dock-hidden');
-                lastScrollTop = scrollTop;
-            }
         });
-        window.addEventListener('mousemove', (e) => {
-            if (window.innerWidth > 768 && e.clientY > window.innerHeight - 15) dock.classList.remove('dock-hidden');
+    });
+
+    dock.addEventListener('mouseleave', () => { centers = null; reset(); });
+    window.addEventListener('resize', () => { centers = null; reset(); });
+
+    items.forEach(item => {
+        item.addEventListener('click', () => {
+            item.classList.remove('bouncing');
+            void item.offsetWidth;
+            item.classList.add('bouncing');
+            setTimeout(() => item.classList.remove('bouncing'), 520);
         });
-    }
+    });
+
+    // Скрываем док при скролле на телефонах
+    let lastScrollTop = 0;
+    window.addEventListener('scroll', () => {
+        if (window.innerWidth <= 768) {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop < 0) return;
+            if (scrollTop > lastScrollTop && scrollTop > 50) dock.classList.add('dock-hidden');
+            else dock.classList.remove('dock-hidden');
+            lastScrollTop = scrollTop;
+        }
+    });
+    window.addEventListener('mousemove', (e) => {
+        if (window.innerWidth > 768 && e.clientY > window.innerHeight - 15) dock.classList.remove('dock-hidden');
+    });
 }

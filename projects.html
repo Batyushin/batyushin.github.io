@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Мои проекты | Batyushin.ru</title>
+  <title>Портфолио | Batyushin.ru</title>
 
-  <meta name="description" content="Проекты Дмитрия Батюшина (ReD). Telegram боты, каналы и сервисы." />
+  <meta name="description" content="Портфолио Дмитрия Батюшина (ReD): интеграции Wiren Board, щиты умного дома, Telegram-боты и лендинги." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://batyushin.ru/projects.html" />
-  <meta property="og:title" content="Мои проекты | ReD" />
-  <meta property="og:description" content="Проекты Дмитрия Батюшина (ReD). Telegram боты, каналы и сервисы." />
+  <meta property="og:title" content="Портфолио | ReD" />
+  <meta property="og:description" content="Портфолио Дмитрия Батюшина (ReD): интеграции Wiren Board, щиты умного дома, Telegram-боты и лендинги." />
   <meta property="og:image" content="https://batyushin.ru/site/img/og-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Мои проекты | ReD" />
+  <meta name="twitter:title" content="Портфолио | ReD" />
   <meta name="twitter:image" content="https://batyushin.ru/site/img/og-preview.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,6 +27,12 @@
 </head>
 <body>
 
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-mark">Re<span>D</span></div>
+  <div class="preloader-bar"><i></i></div>
+  <div class="preloader-tag">batyushin.ru</div>
+</div>
+
 <div class="background-orb orb-1"></div>
 <div class="background-orb orb-2"></div>
 <div class="cyber-grid"></div>
@@ -38,25 +44,186 @@
 
   <div id="header-container" class="header-grid"></div>
 
-  <a href="index.html" class="card card-header liquid-tilt">
-    <h2><span class="emoji-title">🚀</span>Мои проекты</h2>
-    <div class="arrow-icon arrow-back">➔</div>
-  </a>
+  <header class="card page-head liquid-tilt">
+    <div class="page-head-row">
+      <a href="index.html" class="page-back" aria-label="На главную">←</a>
+      <div class="page-head-title">
+        <h1 class="page-title">Портфолио</h1>
+      </div>
+    </div>
+    <p class="page-lead">Интеграции для Wiren Board, щиты умного дома, Telegram-боты и лендинги. Всё, что сделано руками — с открытым кодом, где это возможно.</p>
+  </header>
 
-  <div class="card content-panel liquid-tilt">
-
-    <div class="section-title">Telegram боты и сервисы</div>
+  <section class="card showcase liquid-tilt" aria-labelledby="sec-integrations">
+    <div class="showcase-head">
+      <div>
+        <h2 class="showcase-title" id="sec-integrations">Интеграции Wiren Board</h2>
+        <p class="showcase-sub">Открытые пакеты, которые превращают контроллер в центр умного дома.</p>
+      </div>
+    </div>
 
     <div class="projects-grid">
-      <a href="https://t.me/mad_dom" target="_blank" rel="noopener noreferrer" class="card-project">
-        <span class="emoji-large">🤪</span>
+
+      <a href="https://github.com/Batyushin/btn2wb-rules" target="_blank" rel="noopener noreferrer" class="card-project">
+        <span class="emoji-large">🔘</span>
         <div class="project-info">
-          <h3>Дом тронулся</h3>
-          <span>IT-юмор и боль</span>
+          <h3>btn2wb-rules</h3>
+          <span>Визуальный конструктор скриптов wb-rules: кнопки → реле, диммеры, мастер-выключатели</span>
+          <div class="project-meta"><span class="lang-badge">JavaScript</span></div>
         </div>
         <div class="project-arrow">➔</div>
       </a>
 
+      <a href="https://github.com/Batyushin/hikvision2wb" target="_blank" rel="noopener noreferrer" class="card-project">
+        <span class="emoji-large">📹</span>
+        <div class="project-info">
+          <h3>hikvision2wb</h3>
+          <span>Камеры Hikvision/HiWatch в Wiren Board по ISAPI: аналитика, AcuSense, ANPR, PTZ</span>
+          <div class="project-meta"><span class="lang-badge">Python</span></div>
+        </div>
+        <div class="project-arrow">➔</div>
+      </a>
+
+      <a href="https://github.com/Batyushin/spruthub2wb" target="_blank" rel="noopener noreferrer" class="card-project">
+        <span class="emoji-large">🔌</span>
+        <div class="project-info">
+          <h3>spruthub2wb</h3>
+          <span>Интеграция Sprut.hub → Wiren Board: выборочный проброс и двусторонняя синхронизация</span>
+          <div class="project-meta"><span class="lang-badge">JavaScript</span></div>
+        </div>
+        <div class="project-arrow">➔</div>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="card showcase liquid-tilt" aria-labelledby="sec-shields">
+    <div class="showcase-head">
+      <div>
+        <h2 class="showcase-title" id="sec-shields">Щиты на WirenBoard</h2>
+        <p class="showcase-sub">Собранные и запрограммированные щиты: от квартиры до загородного дома.</p>
+      </div>
+    </div>
+
+    <div class="shields-grid">
+
+      <div class="shield-card">
+        <div class="shield-thumb">
+          <span class="shield-emoji">🏠</span>
+          <span class="shield-soon">Фото скоро</span>
+        </div>
+        <div class="shield-info">
+          <h3>Щит городской квартиры</h3>
+          <p>Управление светом с диммированием, тёплый пол, кондиционирование и Zigbee-датчики со сценариями «уходя / прихожу».</p>
+          <div class="shield-tags"><span>WB7</span><span>Реле</span><span>Диммеры</span><span>Zigbee</span></div>
+        </div>
+      </div>
+
+      <div class="shield-card">
+        <div class="shield-thumb">
+          <span class="shield-emoji">⚡</span>
+          <span class="shield-soon">Фото скоро</span>
+        </div>
+        <div class="shield-info">
+          <h3>Щит загородного дома</h3>
+          <p>Отопление (котёл, радиаторы), водоснабжение, охрана и видеонаблюдение Hikvision в едином контуре автоматизации.</p>
+          <div class="shield-tags"><span>WB8</span><span>DALI</span><span>hikvision2wb</span><span>Sprut.hub</span></div>
+        </div>
+      </div>
+
+      <div class="shield-card">
+        <div class="shield-thumb">
+          <span class="shield-emoji">🏢</span>
+          <span class="shield-soon">Фото скоро</span>
+        </div>
+        <div class="shield-info">
+          <h3>Щит коммерческого объекта</h3>
+          <p>Сценарное освещение, климат, учёт энергопотребления и резервное питание для офиса или шоурума.</p>
+          <div class="shield-tags"><span>WB8</span><span>Счётчики</span><span>Node-RED</span><span>Резерв</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="card showcase liquid-tilt" aria-labelledby="sec-socials">
+    <div class="showcase-head">
+      <div>
+        <h2 class="showcase-title" id="sec-socials">Каналы в соцсетях</h2>
+        <p class="showcase-sub">Основной канал, MAX и паблик ВКонтакте.</p>
+      </div>
+    </div>
+    <div class="channels-grid">
+      <a href="https://t.me/BlogReD" target="_blank" rel="noopener noreferrer" class="channel-item">
+        <span class="channel-icon channel-icon-white"><img src="site/img/tg.svg" alt=""></span>
+        <span class="channel-text">
+          <span class="channel-name">Заметки Красного</span>
+          <span class="channel-desc">Основной канал: умный дом, Wiren Board, Sprut.hub.</span>
+        </span>
+        <span class="channel-arrow">➔</span>
+      </a>
+      <a href="https://max.ru/channel_BlogReD" target="_blank" rel="noopener noreferrer" class="channel-item">
+        <span class="channel-icon channel-icon-max"><img src="site/img/max.svg" alt=""></span>
+        <span class="channel-text">
+          <span class="channel-name">MAX · Заметки Красного</span>
+          <span class="channel-desc">Основной канал в мессенджере MAX.</span>
+        </span>
+        <span class="channel-arrow">➔</span>
+      </a>
+      <a href="https://vk.com/red.home" target="_blank" rel="noopener noreferrer" class="channel-item">
+        <span class="channel-icon channel-icon-vk"><img src="site/img/VK.png" alt=""></span>
+        <span class="channel-text">
+          <span class="channel-name">ВК паблик</span>
+          <span class="channel-desc">Паблик ВКонтакте про умный дом.</span>
+        </span>
+        <span class="channel-arrow">➔</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="card showcase liquid-tilt" aria-labelledby="sec-telegram">
+    <div class="showcase-head">
+      <div>
+        <h2 class="showcase-title" id="sec-telegram">Каналы Telegram</h2>
+        <p class="showcase-sub">Заметки, 3D-печать и юмор.</p>
+      </div>
+    </div>
+    <div class="channels-grid">
+      <a href="https://t.me/BlogReD" target="_blank" rel="noopener noreferrer" class="channel-item">
+        <span class="channel-icon"><img src="site/img/red.webp" alt=""></span>
+        <span class="channel-text">
+          <span class="channel-name">Заметки Красного</span>
+          <span class="channel-desc">Основной канал: умный дом, Wiren Board, Sprut.hub.</span>
+        </span>
+        <span class="channel-arrow">➔</span>
+      </a>
+      <a href="https://t.me/smart3dhub" target="_blank" rel="noopener noreferrer" class="channel-item">
+        <span class="channel-icon channel-icon-3d">🖨️</span>
+        <span class="channel-text">
+          <span class="channel-name">Smart 3D Hub · 3D-печать</span>
+          <span class="channel-desc">Умный дом в пластике: корпуса, кронштейны, крепления для щитов.</span>
+        </span>
+        <span class="channel-arrow">➔</span>
+      </a>
+      <a href="https://t.me/mad_dom" target="_blank" rel="noopener noreferrer" class="channel-item">
+        <span class="channel-icon channel-icon-fun">🤪</span>
+        <span class="channel-text">
+          <span class="channel-name">Дом тронулся</span>
+          <span class="channel-desc">IT-юмор и боль.</span>
+        </span>
+        <span class="channel-arrow">➔</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="card showcase liquid-tilt" aria-labelledby="sec-bots">
+    <div class="showcase-head">
+      <div>
+        <h2 class="showcase-title" id="sec-bots">Боты</h2>
+        <p class="showcase-sub">Полезные Telegram-боты.</p>
+      </div>
+    </div>
+    <div class="projects-grid">
       <a href="https://t.me/HoroReDbot" target="_blank" rel="noopener noreferrer" class="card-project">
         <span class="emoji-large">🔮</span>
         <div class="project-info">
@@ -65,7 +232,6 @@
         </div>
         <div class="project-arrow">➔</div>
       </a>
-
       <a href="https://t.me/ethereum_kurs" target="_blank" rel="noopener noreferrer" class="card-project">
         <span class="emoji-large">🪙</span>
         <div class="project-info">
@@ -74,7 +240,6 @@
         </div>
         <div class="project-arrow">➔</div>
       </a>
-
       <a href="https://t.me/transitkpp_bot" target="_blank" rel="noopener noreferrer" class="card-project">
         <span class="emoji-large">🚗</span>
         <div class="project-info">
@@ -84,15 +249,61 @@
         <div class="project-arrow">➔</div>
       </a>
     </div>
+  </section>
 
-    <div class="section-title" style="margin-top: 20px;">Мои разработки и кейсы</div>
-
-    <div class="future-block">
-      <h3>🚧 В разработке</h3>
-      <p>Скоро здесь появятся мои технические кейсы, примеры кода и реализованные системы умного дома.</p>
+  <section class="card showcase liquid-tilt" aria-labelledby="sec-sites">
+    <div class="showcase-head">
+      <div>
+        <h2 class="showcase-title" id="sec-sites">Сайты и лендинги</h2>
+        <p class="showcase-sub">Делаю сайты, которые продают услуги.</p>
+      </div>
     </div>
 
-  </div>
+    <div class="projects-grid">
+
+      <a href="https://janpro.ru/" target="_blank" rel="noopener noreferrer" class="card-project">
+        <span class="emoji-large">🛡️</span>
+        <div class="project-info">
+          <h3>JanPro.ru</h3>
+          <span>Лендинг «Ян Савченко: Электрощиты нового времени» — умный дом на WirenBoard и Loxone</span>
+          <div class="project-meta"><span class="lang-badge">Landing</span></div>
+        </div>
+        <div class="project-arrow">➔</div>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="card showcase liquid-tilt" aria-labelledby="sec-github">
+    <div class="showcase-head">
+      <div>
+        <h2 class="showcase-title" id="sec-github">Исходный код</h2>
+        <p class="showcase-sub">Всё, что можно потрогать и переиспользовать.</p>
+      </div>
+    </div>
+
+    <a href="https://github.com/Batyushin" target="_blank" rel="noopener noreferrer" class="github-profile">
+      <img src="site/img/github.svg" alt="GitHub">
+      <div class="gp-text">
+        <h3>github.com/Batyushin</h3>
+        <span>Открытые интеграции, скрипты и лендинги</span>
+      </div>
+      <div class="arrow-icon">➔</div>
+    </a>
+  </section>
+
+  <section class="card showcase-cta liquid-tilt">
+    <div class="cta-band">
+      <div>
+        <h2 class="cta-title">Нужен щит на WirenBoard или нестандартная интеграция?</h2>
+        <p class="cta-sub">Соберу, запрограммирую и объясню, как всё работает.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="https://t.me/red_ik" target="_blank" rel="noopener noreferrer" class="cta-btn">Написать в Telegram ➔</a>
+        <a href="contacts.html" class="cta-btn cta-btn-ghost">Все контакты</a>
+      </div>
+    </div>
+  </section>
 
   <div id="footer-container" style="width:100%; display:flex; justify-content:center; margin-top: 40px;"></div>
 

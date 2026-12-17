@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Статьи | Batyushin.ru</title>
+  <title>База знаний | Batyushin.ru</title>
 
   <meta name="description" content="Статьи и заметки Дмитрия Батюшина (ReD). Автоматизация, IoT, SprutHub." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://batyushin.ru/articles.html" />
-  <meta property="og:title" content="Статьи | ReD" />
+  <meta property="og:title" content="База знаний | ReD" />
   <meta property="og:description" content="Статьи и заметки Дмитрия Батюшина (ReD). Автоматизация, IoT, SprutHub." />
   <meta property="og:image" content="https://batyushin.ru/site/img/og-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Статьи | ReD" />
+  <meta name="twitter:title" content="База знаний | ReD" />
   <meta name="twitter:image" content="https://batyushin.ru/site/img/og-preview.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,6 +27,12 @@
 </head>
 <body>
 
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-mark">Re<span>D</span></div>
+  <div class="preloader-bar"><i></i></div>
+  <div class="preloader-tag">batyushin.ru</div>
+</div>
+
 <div class="background-orb orb-1"></div>
 <div class="background-orb orb-2"></div>
 <div class="cyber-grid"></div>
@@ -38,12 +44,23 @@
 
   <div id="header-container" class="header-grid"></div>
 
-  <a href="index.html" class="card card-header liquid-tilt">
-    <h2><span class="emoji-title">📃</span>Статьи и Публикации</h2>
-    <div class="arrow-icon arrow-back">➔</div>
-  </a>
+  <header class="card page-head liquid-tilt">
+    <div class="page-head-row">
+      <a href="index.html" class="page-back" aria-label="На главную">←</a>
+      <div class="page-head-title">
+        <h1 class="page-title">База знаний</h1>
+      </div>
+    </div>
+    <p class="page-lead">Публикации о Sprut.hub, Wiren Board и автоматизации: от скриптов для новичков до сложных интеграций.</p>
+  </header>
 
-  <div class="card content-panel liquid-tilt">
+  <section class="card content-panel liquid-tilt" aria-labelledby="articles-title">
+    <div class="showcase-head">
+      <div>
+        <h2 class="showcase-title" id="articles-title">Публикации</h2>
+        <p class="showcase-sub">Авторские материалы и статьи в профильных изданиях.</p>
+      </div>
+    </div>
     <div class="panel-list">
 
       <a href="https://sprut.ai/user/ReD/contents/articles" target="_blank" rel="noopener noreferrer" class="article-item">
@@ -78,7 +95,7 @@
       </a>
 
     </div>
-  </div>
+  </section>
 
   <div id="footer-container" style="width:100%; display:flex; justify-content:center; margin-top: 40px;"></div>
 

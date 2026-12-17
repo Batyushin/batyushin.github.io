@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Контакты | Batyushin.ru</title>
+  <title>Контакты для связи | Batyushin.ru</title>
 
   <meta name="description" content="Связь с Дмитрием Батюшиным (ReD). Telegram, Email, Телефон." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://batyushin.ru/contacts.html" />
-  <meta property="og:title" content="Контакты | ReD" />
+  <meta property="og:title" content="Контакты для связи | ReD" />
   <meta property="og:description" content="Связь с Дмитрием Батюшиным (ReD). Telegram, Email, Телефон." />
   <meta property="og:image" content="https://batyushin.ru/site/img/og-preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Контакты | ReD" />
+  <meta name="twitter:title" content="Контакты для связи | ReD" />
   <meta name="twitter:image" content="https://batyushin.ru/site/img/og-preview.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,6 +27,12 @@
 </head>
 <body>
 
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-mark">Re<span>D</span></div>
+  <div class="preloader-bar"><i></i></div>
+  <div class="preloader-tag">batyushin.ru</div>
+</div>
+
 <div class="background-orb orb-1"></div>
 <div class="background-orb orb-2"></div>
 <div class="cyber-grid"></div>
@@ -38,12 +44,23 @@
 
   <div id="header-container" class="header-grid"></div>
 
-  <a href="index.html" class="card card-header liquid-tilt">
-    <h2><span class="emoji-title">📞</span>Контакты</h2>
-    <div class="arrow-icon arrow-back">➔</div>
-  </a>
+  <header class="card page-head liquid-tilt">
+    <div class="page-head-row">
+      <a href="index.html" class="page-back" aria-label="На главную">←</a>
+      <div class="page-head-title">
+        <h1 class="page-title">Контакты для связи</h1>
+      </div>
+    </div>
+    <p class="page-lead">Заказ разработки, консультация по автоматизации или просто вопрос — выберите удобный способ связи.</p>
+  </header>
 
-  <div class="card contact-panel liquid-tilt">
+  <section class="card contact-panel liquid-tilt" aria-labelledby="contacts-title">
+    <div class="showcase-head">
+      <div>
+        <h2 class="showcase-title" id="contacts-title">Связаться со мной</h2>
+        <p class="showcase-sub">Отвечаю быстрее в Telegram.</p>
+      </div>
+    </div>
 
     <div class="panel-intro">
       Я <span class="panel-highlight">Дмитрий Батюшин</span>
@@ -92,7 +109,7 @@
 
     </div>
 
-  </div>
+  </section>
 
   <div id="footer-container" style="width:100%; display:flex; justify-content:center; margin-top: 40px;"></div>
 

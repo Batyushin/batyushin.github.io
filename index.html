@@ -24,8 +24,18 @@
 
   <script src="site/metrics.js" defer></script>
   <link rel="canonical" href="https://batyushin.ru/" />
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Дмитрий Батюшин","alternateName":"ReD","url":"https://batyushin.ru/","jobTitle":"IoT Architect","knowsAbout":["Wiren Board","Sprut.hub","Home Assistant","Zigbee","MQTT","Умный дом"],"sameAs":["https://github.com/Batyushin","https://t.me/BlogReD","https://t.me/smart3dhub","https://max.ru/channel_BlogReD","https://sprut.ai/user/ReD/contents/articles"]}
+  </script>
 </head>
 <body>
+
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-mark">Re<span>D</span></div>
+  <div class="preloader-bar"><i></i></div>
+  <div class="preloader-tag">batyushin.ru</div>
+</div>
 
 <div class="background-orb orb-1"></div>
 <div class="background-orb orb-2"></div>
@@ -39,7 +49,33 @@
 
     <div id="header-container" style="display: contents;"></div>
 
-    <div class="card card-stack liquid-tilt" id="stack">
+    <div class="marquee liquid-tilt" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Умный дом</span><span class="m-sep">✦</span><span>Автоматизация</span><span class="m-sep">✦</span><span>IoT</span><span class="m-sep">✦</span><span>SprutHub</span><span class="m-sep">✦</span><span>WirenBoard</span><span class="m-sep">✦</span><span>Node-RED</span><span class="m-sep">✦</span><span>Zigbee</span><span class="m-sep">✦</span><span>MQTT</span><span class="m-sep">✦</span><span>Видеонаблюдение</span><span class="m-sep">✦</span><span>Сети</span><span class="m-sep">✦</span>
+        <span>Умный дом</span><span class="m-sep">✦</span><span>Автоматизация</span><span class="m-sep">✦</span><span>IoT</span><span class="m-sep">✦</span><span>SprutHub</span><span class="m-sep">✦</span><span>WirenBoard</span><span class="m-sep">✦</span><span>Node-RED</span><span class="m-sep">✦</span><span>Zigbee</span><span class="m-sep">✦</span><span>MQTT</span><span class="m-sep">✦</span><span>Видеонаблюдение</span><span class="m-sep">✦</span><span>Сети</span><span class="m-sep">✦</span>
+      </div>
+    </div>
+
+    <div class="card card-stats liquid-tilt">
+      <div class="stat">
+        <div class="stat-value"><span class="stat-num" data-target="17">0</span><span class="stat-suffix">+</span></div>
+        <span class="stat-label">лет опыта</span>
+      </div>
+      <div class="stat">
+        <div class="stat-value"><span class="stat-num" data-target="80">0</span><span class="stat-suffix">+</span></div>
+        <span class="stat-label">статей</span>
+      </div>
+      <div class="stat">
+        <div class="stat-value"><span class="stat-num" data-target="30">0</span><span class="stat-suffix">+</span></div>
+        <span class="stat-label">подкастов</span>
+      </div>
+      <div class="stat">
+        <div class="stat-value"><span class="stat-num" data-target="100">0</span><span class="stat-suffix">+</span></div>
+        <span class="stat-label">настроенных щитов на WirenBoard</span>
+      </div>
+    </div>
+
+<div class="card card-stack liquid-tilt" id="stack">
       <h3>Мой стек</h3>
       <div class="skill-tags">
         <a href="https://spruthub.ru" target="_blank" rel="noopener noreferrer" class="tag"><b>sprut</b>hub</a>

@@ -27,6 +27,12 @@
 </head>
 <body>
 
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-mark">Re<span>D</span></div>
+  <div class="preloader-bar"><i></i></div>
+  <div class="preloader-tag">batyushin.ru</div>
+</div>
+
 <div class="background-orb orb-1"></div>
 <div class="background-orb orb-2"></div>
 <div class="cyber-grid"></div>
@@ -38,368 +44,389 @@
 
   <div id="header-container" class="header-grid"></div>
 
-  <a href="index.html" class="card card-header liquid-tilt">
-    <h2><span class="emoji-title">🎙️</span>Подкасты</h2>
-    <div class="arrow-icon arrow-back">➔</div>
-  </a>
-
-  <div class="card content-panel">
-    <div class="panel-list">
-
-      <div class="article-item video-embed">
-        <div class="art-info">
-          <div class="art-tags"><span class="art-tag" style="background: rgba(255,0,0,0.2); color: #ff9999;">YouTube</span></div>
-          <h3 class="art-title" style="margin-top: 8px;">SprutPodcast №2 / умный дом и не только</h3>
-          <p class="art-desc">Второй выпуск. Обсуждаем новинки и ответы на вопросы.</p>
-        </div>
-        <div class="video-responsive">
-          <iframe src="https://www.youtube.com/embed/IorsZnD4Pus" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy" title="SprutPodcast №2 — умный дом и не только"></iframe>
-        </div>
+  <header class="card page-head liquid-tilt">
+    <div class="page-head-row">
+      <a href="index.html" class="page-back" aria-label="На главную">←</a>
+      <div class="page-head-title">
+        <h1 class="page-title">Аудио и видео Подкасты</h1>
       </div>
-
-      <div class="article-item video-embed">
-        <div class="art-info">
-          <div class="art-tags"><span class="art-tag" style="background: rgba(255,0,0,0.2); color: #ff9999;">YouTube</span></div>
-          <h3 class="art-title" style="margin-top: 8px;">SprutPodcast №1 / всё про умный дом</h3>
-          <p class="art-desc">Пилотный выпуск нового сезона. Разбор новостей, Zigbee и боли интеграторов.</p>
-        </div>
-        <div class="video-responsive">
-          <iframe src="https://www.youtube.com/embed/nGRS2otzxcY" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy" title="SprutPodcast №1 — всё про умный дом"></iframe>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №38 / Ватериус. Ваши счетчики под контролем</h3>
-          <p class="art-desc">Обсуждаем устройство для снятия показаний счетчиков воды с создателем проекта.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/038.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №37 / Умный дом глазами интегратора</h3>
-          <p class="art-desc">Интервью с интегратором Intelligent House. Боли рынка, клиенты и решения.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/037.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №36 / Умный дом глазами Яндекса</h3>
-          <p class="art-desc">Разговор про экосистему Яндекса, станции и будущее умного дома.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/036.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №35 / Aqara. Планы, идеи и стратегия</h3>
-          <p class="art-desc">Обсуждаем новинки и вектор развития Aqara.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/035.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №34 / Облачный умный дом</h3>
-          <p class="art-desc">В чем подвох, если облако отключат? Разбираем риски.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/034.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №33 / Умный дом Сбера</h3>
-          <p class="art-desc">Почему он такой? Обзор экосистемы.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/033.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №32 / Новости за ноябрь 2021</h3>
-          <p class="art-desc">Обсуждение последних событий в мире IoT.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/032.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №31 / Видеонаблюдение</h3>
-          <p class="art-desc">Камеры, регистраторы и интеграция в умный дом.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/031.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №30 / Умный дом для студентов</h3>
-          <p class="art-desc">Бюджетные решения и DIY.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/030.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №29 / Сбер глазами разработчиков</h3>
-          <p class="art-desc">Взгляд изнутри на платформу Сбера.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/029.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №28 / Интересные новости</h3>
-          <p class="art-desc">Дайджест событий за месяц.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/028.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №27 / Про космонавтику</h3>
-          <p class="art-desc">От очевидца и немного про умный дом.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/027.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №26 / Умный дом с AlexxIT</h3>
-          <p class="art-desc">Интервью с создателем интеграций для Home Assistant.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/026.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №25 / Безопасность</h3>
-          <p class="art-desc">Защита умного дома от взлома.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/025.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №24 / Умная дача</h3>
-          <p class="art-desc">Особенности автоматизации загородного дома.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/024.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №23 / Умный дом с Alex Kvazis</h3>
-          <p class="art-desc">Разговор с популярным блогером про Home Assistant.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/023.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №22 / Климат</h3>
-          <p class="art-desc">Управление отоплением и вентиляцией.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/022.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №21 / Привод Drivent</h3>
-          <p class="art-desc">Умный привод для открытия окон.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/021.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №20 / Умный дом когда мы в нем</h3>
-          <p class="art-desc">Сценарии присутствия.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/020.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №19 / Итоги 2020 года</h3>
-          <p class="art-desc">Что произошло в мире умного дома за год.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/019.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №18 / Новогодний умный дом</h3>
-          <p class="art-desc">Гирлянды, сценарии и праздничное настроение.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/018.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №16 / Женский взгляд</h3>
-          <p class="art-desc">Как женщины относятся к умному дому.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/016.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №14 / DIY</h3>
-          <p class="art-desc">Можно ли сделать свое устройство?</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/014.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №13 / Homebridge</h3>
-          <p class="art-desc">Еще один пристрастный обзор.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/013.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №12 / Home Assistant</h3>
-          <p class="art-desc">Обзор с пристрастием.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/012.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №10 / Голосовые ассистенты</h3>
-          <p class="art-desc">Алиса, Маруся, Салют — кто еще?</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/010.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №9 / Google Home</h3>
-          <p class="art-desc">Умный ли дом у Google?</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/009.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №8 / Apple HomeKit</h3>
-          <p class="art-desc">Что это такое и как работает.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/008.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №7 / Китайский умный дом</h3>
-          <p class="art-desc">Производители, хабы и экосистемы.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/007.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
-      <div class="article-item podcast-layout">
-        <div class="pod-text-content">
-          <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
-          <h3 class="art-title">SprutPodcast №1 / Кто мы такие?</h3>
-          <p class="art-desc">Зачем мы тут собрались? Что за сообщество Sprut.ai? Начало пути.</p>
-        </div>
-        <div class="pod-player-container">
-          <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/001.mp3" type="audio/mpeg"></audio>
-        </div>
-      </div>
-
     </div>
+    <p class="page-lead">Разговоры об умном доме: технологии, интеграторы, производители и ответы на вопросы.</p>
+  </header>
+
+  <div class="podcast-pages" id="podcast-pages">
+
+    <div class="podcast-page" data-page="1">
+      <div class="podcast-grid">
+
+        <div class="card podcast-card liquid-tilt article-item video-embed">
+                      <div class="art-info">
+                        <div class="art-tags"><span class="art-tag" style="background: rgba(255,0,0,0.2); color: #ff9999;">YouTube</span></div>
+                        <h3 class="art-title" style="margin-top: 8px;">SprutPodcast №2 / умный дом и не только</h3>
+                        <p class="art-desc">Второй выпуск. Обсуждаем новинки и ответы на вопросы.</p>
+                      </div>
+                      <div class="video-responsive">
+                        <iframe src="https://www.youtube.com/embed/IorsZnD4Pus" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy" title="SprutPodcast №2 — умный дом и не только"></iframe>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item video-embed">
+                      <div class="art-info">
+                        <div class="art-tags"><span class="art-tag" style="background: rgba(255,0,0,0.2); color: #ff9999;">YouTube</span></div>
+                        <h3 class="art-title" style="margin-top: 8px;">SprutPodcast №1 / всё про умный дом</h3>
+                        <p class="art-desc">Пилотный выпуск нового сезона. Разбор новостей, Zigbee и боли интеграторов.</p>
+                      </div>
+                      <div class="video-responsive">
+                        <iframe src="https://www.youtube.com/embed/nGRS2otzxcY" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy" title="SprutPodcast №1 — всё про умный дом"></iframe>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №38 / Ватериус. Ваши счетчики под контролем</h3>
+                        <p class="art-desc">Обсуждаем устройство для снятия показаний счетчиков воды с создателем проекта.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/038.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №37 / Умный дом глазами интегратора</h3>
+                        <p class="art-desc">Интервью с интегратором Intelligent House. Боли рынка, клиенты и решения.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/037.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №36 / Умный дом глазами Яндекса</h3>
+                        <p class="art-desc">Разговор про экосистему Яндекса, станции и будущее умного дома.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/036.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №35 / Aqara. Планы, идеи и стратегия</h3>
+                        <p class="art-desc">Обсуждаем новинки и вектор развития Aqara.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/035.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №34 / Облачный умный дом</h3>
+                        <p class="art-desc">В чем подвох, если облако отключат? Разбираем риски.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/034.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №33 / Умный дом Сбера</h3>
+                        <p class="art-desc">Почему он такой? Обзор экосистемы.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/033.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №32 / Новости за ноябрь 2021</h3>
+                        <p class="art-desc">Обсуждение последних событий в мире IoT.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/032.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №31 / Видеонаблюдение</h3>
+                        <p class="art-desc">Камеры, регистраторы и интеграция в умный дом.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/031.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №30 / Умный дом для студентов</h3>
+                        <p class="art-desc">Бюджетные решения и DIY.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/030.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №29 / Сбер глазами разработчиков</h3>
+                        <p class="art-desc">Взгляд изнутри на платформу Сбера.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/029.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №28 / Интересные новости</h3>
+                        <p class="art-desc">Дайджест событий за месяц.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/028.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №27 / Про космонавтику</h3>
+                        <p class="art-desc">От очевидца и немного про умный дом.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/027.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №26 / Умный дом с AlexxIT</h3>
+                        <p class="art-desc">Интервью с создателем интеграций для Home Assistant.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/026.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №25 / Безопасность</h3>
+                        <p class="art-desc">Защита умного дома от взлома.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/025.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+      </div>
+    </div>
+
+    <div class="podcast-page" data-page="2" hidden>
+      <div class="podcast-grid">
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №24 / Умная дача</h3>
+                        <p class="art-desc">Особенности автоматизации загородного дома.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/024.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №23 / Умный дом с Alex Kvazis</h3>
+                        <p class="art-desc">Разговор с популярным блогером про Home Assistant.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/023.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №22 / Климат</h3>
+                        <p class="art-desc">Управление отоплением и вентиляцией.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/022.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №21 / Привод Drivent</h3>
+                        <p class="art-desc">Умный привод для открытия окон.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/021.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №20 / Умный дом когда мы в нем</h3>
+                        <p class="art-desc">Сценарии присутствия.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/020.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №19 / Итоги 2020 года</h3>
+                        <p class="art-desc">Что произошло в мире умного дома за год.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/019.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №18 / Новогодний умный дом</h3>
+                        <p class="art-desc">Гирлянды, сценарии и праздничное настроение.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/018.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №16 / Женский взгляд</h3>
+                        <p class="art-desc">Как женщины относятся к умному дому.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/016.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №14 / DIY</h3>
+                        <p class="art-desc">Можно ли сделать свое устройство?</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/014.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №13 / Homebridge</h3>
+                        <p class="art-desc">Еще один пристрастный обзор.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/013.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №12 / Home Assistant</h3>
+                        <p class="art-desc">Обзор с пристрастием.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/012.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №10 / Голосовые ассистенты</h3>
+                        <p class="art-desc">Алиса, Маруся, Салют — кто еще?</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/010.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №9 / Google Home</h3>
+                        <p class="art-desc">Умный ли дом у Google?</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/009.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №8 / Apple HomeKit</h3>
+                        <p class="art-desc">Что это такое и как работает.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/008.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №7 / Китайский умный дом</h3>
+                        <p class="art-desc">Производители, хабы и экосистемы.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/007.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+        <div class="card podcast-card liquid-tilt article-item podcast-layout">
+                      <div class="pod-text-content">
+                        <div class="art-tags"><span class="art-tag tag-audio">Audio</span></div>
+                        <h3 class="art-title">SprutPodcast №1 / Кто мы такие?</h3>
+                        <p class="art-desc">Зачем мы тут собрались? Что за сообщество Sprut.ai? Начало пути.</p>
+                      </div>
+                      <div class="pod-player-container">
+                        <audio controls preload="none"><source src="https://podcast.sprut.ai/mp3/001.mp3" type="audio/mpeg"></audio>
+                      </div>
+                    </div>
+
+      </div>
+    </div>
+
   </div>
+
+  <nav class="card podcast-pager podcast-pager-bottom liquid-tilt" aria-label="Страницы подкастов">
+    <button type="button" class="pager-btn" data-page-dir="-1" aria-label="Предыдущая страница">← Назад</button>
+    <span class="pager-status" aria-live="polite">Страница 1 из 2</span>
+    <button type="button" class="pager-btn" data-page-dir="1" aria-label="Следующая страница">Вперёд →</button>
+  </nav>
 
   <div id="footer-container" style="width:100%; display:flex; justify-content:center; margin-top: 40px;"></div>
 
