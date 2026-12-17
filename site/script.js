@@ -19,7 +19,7 @@
 
         if (tiltHandler) document.removeEventListener('mousemove', tiltHandler);
 
-        const MAX_TILT = 3.2; // один и тот же угол для всех плашек
+        const MAX_TILT = 4.5; // один и тот же угол для всех плашек
 
         tiltHandler = function (e) {
             if (window.innerWidth < 900) return;

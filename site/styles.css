@@ -801,14 +801,6 @@ html.custom-cursor input, html.custom-cursor textarea, html.custom-cursor [role=
 
 /* --- MOBILE SINGLE COLUMN --- */
 @media (max-width: 600px) {
-    .grid {
-        grid-template-columns: 1fr;
-        grid-template-areas: "hero" "tg" "vk" "sprut" "github" "marquee" "stats" "stack" "projects" "about" "contact" "donate";
-    }
-    .header-grid {
-        grid-template-columns: 1fr;
-        grid-template-areas: "hero" "tg" "vk" "sprut" "github";
-    }
     .stat-value { font-size: 2rem; }
     .stat-suffix { font-size: 1.4rem; }
     .preloader-mark { font-size: 3.4rem; }
@@ -992,3 +984,36 @@ html.custom-cursor input, html.custom-cursor textarea, html.custom-cursor [role=
     transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), scale 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .reveal.is-visible { opacity: 1; scale: 1; }
+
+
+/* ============================================================
+   LIQUID GLASS UPGRADE + STAT LINKS (round 8)
+   ============================================================ */
+
+/* Более «дорогое» жидкое стекло — сильнее блюр и блик */
+.card, .card-project, .article-item, .shield-card, .github-profile, .panel-row, .panel-call-area, .channel-item, .dock-menu {
+    backdrop-filter: blur(56px) saturate(200%) brightness(1.14);
+    -webkit-backdrop-filter: blur(56px) saturate(200%) brightness(1.14);
+}
+.card {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+        0 22px 60px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+}
+.card::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.02) 55%, transparent 100%);
+}
+.card:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    box-shadow:
+        0 26px 70px rgba(0, 0, 0, 0.5),
+        0 0 32px rgba(255, 45, 45, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Достижения-ссылки */
+.stat.stat-link { border-radius: 14px; padding: 8px 14px; transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease; }
+.stat.stat-link:hover { background: rgba(255, 255, 255, 0.07); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); }
